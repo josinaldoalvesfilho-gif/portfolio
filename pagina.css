@@ -2,11 +2,16 @@
 html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{margin:0;background:var(--c);color:var(--f);font:400 17px/1.6 Roboto,Arial,sans-serif;overflow-x:clip;--g:max(5vw,18px,calc(50vw - 600px));--t:Oswald,"Arial Narrow",sans-serif}
 .teixeira{--t:Montserrat,Arial,sans-serif}
+.janela{--t:Fredoka,Arial,sans-serif}.samba{--t:"Alfa Slab One",Rockwell,serif}
 img,svg{display:block;max-width:100%;height:auto}
 a{color:inherit}
 h1,h2,p,dl,dd,ul,ol{margin:0;padding:0}
 ul,ol{list-style:none}
 h2{font:600 clamp(1.6rem,2.5vw,2.2rem)/1.15 var(--t);text-transform:uppercase;letter-spacing:.015em;text-wrap:balance;color:var(--h);margin-bottom:clamp(14px,1.5vw,20px)}
+.janela h2{text-transform:none;letter-spacing:0;font-size:clamp(1.75rem,2.7vw,2.4rem)}
+.samba h2,.samba dd{font-weight:400}.samba h2{text-transform:none;letter-spacing:.01em}.samba dd{font-size:1.02rem;line-height:1.4}.samba .facts dd{font-size:clamp(1.05rem,1.3vw,1.25rem)}
+.janela .lg,.samba .lg{background:#fff6df}
+.faixa{height:clamp(56px,6vw,88px);background:0 0/auto 100% repeat-x}
 .teixeira h2{font-weight:800;text-transform:none;letter-spacing:-.02em}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
 header{position:sticky;top:0;z-index:5;background:#0b0706;color:#f3e9dc;display:flex;gap:22px;align-items:center;min-height:64px;font-size:15px;padding-inline:var(--g)}
