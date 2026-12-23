@@ -21,7 +21,8 @@
 
 </div>
 <div class="facts"><dl><div><dt>Duração</dt><dd>80 minutos</dd></div><div><dt>Classificação</dt><dd>10 anos</dd></div><div><dt>Em cena</dt><dd>5 artistas</dd></div><div><dt>Música</dt><dd>Canções de Chiquinha Gonzaga</dd></div><div><dt>Temas</dt><dd>Mulheres e terceira idade</dd></div></dl></div>
-<section class="intro so"><h2>Viver é um espetáculo</h2><div><p>Três velhas amigas se encontram em um asilo e, cansadas das decepções da vida, decidem ser artistas. Elas fazem rir, cantam, dançam e relembram com muito humor as tragédias e os bons momentos que viveram. A peça nasceu de O Último Espetáculo, texto de Josinaldo que venceu a 3ª Maratona de Dramaturgia do Senac São Paulo, em 2019.</p><p>A trilha é de Chiquinha Gonzaga, primeira maestrina brasileira, que também rompeu as barreiras do seu tempo. O texto fala da força das mulheres e lembra que a juventude é um estado de espírito. Combina com o Mês da Mulher e com programações para a terceira idade.</p></div></section>
+<section class="intro"><div><h2>Viver é um espetáculo</h2><p>Três velhas amigas se encontram em um asilo e, cansadas das decepções da vida, decidem ser artistas. Elas fazem rir, cantam, dançam e relembram com muito humor as tragédias e os bons momentos que viveram. A peça nasceu de O Último Espetáculo, texto de Josinaldo que venceu a 3ª Maratona de Dramaturgia do Senac São Paulo, em 2019.</p><p>A trilha é de Chiquinha Gonzaga, primeira maestrina brasileira, que também rompeu as barreiras do seu tempo. O texto fala da força das mulheres e lembra que a juventude é um estado de espírito. Combina com o Mês da Mulher e com programações para a terceira idade.</p></div>
+<div class="tv b"><video controls playsinline preload="none" poster="../video/as-colibris-de-passo-fundo.jpg" width="1920" height="1080" aria-label="Teaser de As Colibris de Passo Fundo"><source src="../video/as-colibris-de-passo-fundo.mp4" type="video/mp4"></video><button type="button" hidden aria-label="Assistir ao teaser"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span></button></div></section>
 <section class="rep two"><div><h2>Repertório</h2><p>Composições de Chiquinha Gonzaga em domínio público, com uma canção original de Josinaldo Filho, O amanhã / Bancos Dourados.</p></div><ol class="songs"><li>Ô abre-alas</li><li>Machuca</li><li>A chinelinha do meu amor</li><li>Fogo foguinho</li><li>A brasileira</li><li>Corta-jaca</li><li>Tava assim de português</li><li>O amanhã / Bancos Dourados</li><li>Maxixe da Zeferina</li><li>Lua branca</li><li>Os namorados da Lua</li></ol></section>
 <section class="lux two" id="tecnica"><h2>Ficha técnica</h2><ul class="rid">
 <li><b>Texto e direção</b>Josinaldo Filho</li>
@@ -41,5 +42,14 @@
 <li><a href="https://www.instagram.com/josinaldofilh0/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg><span>@josinaldofilh0</span></a></li>
 </ul>
 <a class="all" href="../#trabalhos">Ver todos os espetáculos</a></footer>
+<script>
+document.querySelectorAll('.tv').forEach(function(d){
+  var v=d.querySelector('video'),b=d.querySelector('button');
+  v.controls=false;b.hidden=false;
+  function on(){b.hidden=true;v.controls=true}
+  b.addEventListener('click',function(){on();v.muted=false;v.volume=1;v.focus();var p=v.play();if(p)p.catch(function(){})});
+  v.addEventListener('play',on);
+});
+</script>
 </body>
 </html>
