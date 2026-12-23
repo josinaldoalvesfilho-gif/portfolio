@@ -22,7 +22,7 @@
 </div>
 <div class="facts"><dl><div><dt>Duração</dt><dd>60 minutos</dd></div><div><dt>Classificação</dt><dd>10 anos</dd></div><div><dt>Em cena</dt><dd>1 ator</dd></div><div><dt>Música</dt><dd>Trilha gravada e canto ao vivo</dd></div><div><dt>Gênero</dt><dd>Comédia musical solo</dd></div></dl></div>
 <section class="intro"><div><h2>Outro olhar para o Sertão</h2><p>Teixeira, no Sertão da Paraíba, é a protagonista. Nascido na cidade, Josinaldo transforma suas memórias em uma comédia musical sobre as vozes, os afetos e as contradições de sua terra natal, com quadros cômicos e transformações rápidas.</p><p>O Sertão aqui é lugar de festa, humor, imaginação e resistência, bem além das histórias de seca e escassez. É um espetáculo inédito e fácil de circular, pensado para nordestinos e descendentes, jovens, adultos e pessoas idosas.</p></div>
-<div class="tv"><video controls playsinline preload="none" poster="../video/teixeira.jpg" width="1920" height="1080" aria-label="Teaser de Teixeira"><source src="../video/teixeira.mp4" type="video/mp4"></video><button type="button" hidden aria-label="Assistir ao teaser"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span></button></div></section>
+<div class="tv"><video controls playsinline preload="none" poster="../video/teixeira-novo.jpg" width="1920" height="1080" aria-label="Teaser de Teixeira"><source src="../video/teixeira-novo.mp4" type="video/mp4"></video><button type="button" hidden aria-label="Assistir ao teaser"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span></button></div></section>
 <section class="lux two" id="tecnica"><h2>Ficha técnica</h2><ul class="rid">
 <li><b>Texto, músicas e interpretação</b>Josinaldo Filho</li>
 <li><b>Encenação</b>Quadros cômicos, canto, trilha gravada e trocas rápidas de personagem</li>
@@ -44,7 +44,7 @@ document.querySelectorAll('.tv').forEach(function(d){
   var v=d.querySelector('video'),b=d.querySelector('button');
   v.controls=false;b.hidden=false;
   function on(){b.hidden=true;v.controls=true}
-  b.addEventListener('click',function(){on();v.focus();var p=v.play();if(p)p.catch(function(){})});
+  b.addEventListener('click',function(){on();v.muted=false;v.volume=1;v.focus();var p=v.play();if(p)p.catch(function(){})});
   v.addEventListener('play',on);
 });
 </script>
