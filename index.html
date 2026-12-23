@@ -15,7 +15,7 @@
 <style>
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;background:#0b0706;color:#f3e9dc;font:400 17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+body{margin:0;--v:clamp(48px,5.5vw,80px);background:#0b0706;color:#f3e9dc;font:400 17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 h1,h2,h3,p,dl,dd,ol,ul,blockquote{margin:0;padding:0}
@@ -23,7 +23,7 @@ ol,ul{list-style:none}
 h1,h2{font-weight:900;font-stretch:125%;line-height:.95;letter-spacing:-.025em;text-wrap:balance}
 h3{font-size:1.25rem;font-weight:800;font-stretch:112%;line-height:1.2}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
-.g{--g:max(5vw,18px);padding-inline:var(--g)}
+.g{--g:max(5vw,18px,calc(50vw - 600px));padding-inline:var(--g)}
 .skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;z-index:9;background:#fff;color:#000;padding:10px}
 
 header{position:sticky;top:0;z-index:5;background:#0b0706;display:flex;gap:22px;align-items:center;min-height:56px;font-size:15px}
@@ -32,106 +32,86 @@ header>a{font-weight:900;font-stretch:118%;margin-right:auto;white-space:nowrap}
 header nav{display:flex;gap:22px}
 header nav a:hover{color:#f0a35e}
 
-.hero{position:relative;min-height:min(860px,calc(100svh - 56px));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,46%);align-items:end;overflow:hidden}
+.hero{position:relative;min-height:min(620px,calc(100svh - 56px));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,46%);align-items:center;overflow:hidden}
 .hero .face{grid-area:1/2;align-self:stretch;position:relative}
 .hero .face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 22%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%);animation:zoom 9s ease-out both}
 .hero .say{grid-area:1/1/2/3;position:relative;z-index:1;padding-block:7vh}
-h1{font-size:clamp(3rem,9.6vw,11rem);line-height:.84;letter-spacing:-.045em}
+h1{font-size:clamp(2.4rem,5vw,4.4rem);line-height:.95;letter-spacing:-.03em}
 h1 span{display:block;white-space:nowrap;animation:open 1.5s cubic-bezier(.2,.8,.2,1) both}
 h1 span+span{animation-delay:.14s}
-.hero p{font-size:clamp(1.15rem,1.7vw,1.5rem);line-height:1.4;max-width:29ch;margin-top:28px}
+.hero p{font-size:clamp(1.1rem,1.4vw,1.25rem);line-height:1.45;max-width:36ch;margin-top:20px}
 @keyframes open{from{font-stretch:62%;letter-spacing:-.02em}to{font-stretch:125%}}
 @keyframes zoom{from{transform:scale(1.09)}to{transform:none}}
-.btn{display:inline-block;background:var(--f,#f3e9dc);color:var(--c,#0b0706);font-weight:800;text-decoration:none;padding:14px 22px;border-radius:999px;transition:transform .25s,background .25s}
+.btn{display:inline-block;background:var(--f,#f3e9dc);color:var(--c,#0b0706);font-weight:700;font-size:16px;text-decoration:none;padding:11px 20px;border-radius:999px;transition:transform .25s,background .25s}
 .btn:hover{transform:translateY(-3px)}
 .hero .btn{margin-top:28px;margin-right:8px}
 .btn.alt{background:#a8461f;color:#fff}
 
-.index{padding-block:clamp(56px,8vw,110px)}
-.index h2,.plain h2{font-size:clamp(2.2rem,5.4vw,4.6rem);margin-bottom:clamp(24px,4vw,48px)}
+.index{padding-block:var(--v)}
+h2{font-size:clamp(1.6rem,2.6vw,2.3rem);line-height:1.1;margin-bottom:clamp(20px,2.4vw,32px)}
 .index ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .index li a{display:flex;flex-direction:column;height:100%;background:var(--c);color:var(--f);border-radius:16px;padding:22px;text-decoration:none;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .index li a:hover,.index li a:focus-visible{transform:translateY(-6px)}
-.index .lo{display:grid;place-items:center;height:clamp(130px,14vw,220px);margin-bottom:18px}
+.index .lo{display:grid;place-items:center;height:clamp(110px,10vw,140px);margin-bottom:18px}
 .index .lo{position:relative}.index .lo img{position:absolute;inset:0;margin:auto;width:86%;height:100%;object-fit:contain;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .index li a:hover .lo img{transform:scale(1.05)}
-.index .lo strong{font-size:clamp(2.4rem,4.6vw,4.4rem);font-weight:900;font-stretch:125%;letter-spacing:-.035em;line-height:1}
+.index .lo strong{font-size:clamp(2rem,3.4vw,3rem);font-weight:900;font-stretch:125%;letter-spacing:-.035em;line-height:1}
 .index li a>span:last-child{font-weight:700;line-height:1.3;margin-top:auto}
 
-.work{background:var(--c);color:var(--f);padding-block:clamp(56px,8vw,120px) clamp(48px,6vw,88px);overflow:clip;scroll-margin-top:0}
-.work h2{font-size:clamp(2.5rem,8.6vw,8.4rem);padding-inline:max(5vw,18px);margin-bottom:clamp(24px,3.6vw,52px);letter-spacing:-.035em}
-.duo{display:grid;grid-template-columns:minmax(0,57fr) minmax(0,43fr);align-items:start}
-.flip .duo>.ph{order:2}.flip .duo{grid-template-columns:minmax(0,43fr) minmax(0,57fr)}
-.flip h2{text-align:right}
-.ph{display:block;overflow:hidden;cursor:zoom-in}
+.works{background:#f7f0e4;color:#1d1510;padding-block:var(--v)}
+.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(28px,4vw,56px);align-items:start;padding-block:clamp(36px,4vw,56px)}
+.work:first-of-type{padding-top:0}.work:last-of-type{padding-bottom:0}
+.ph{display:block;overflow:hidden;cursor:zoom-in;border-radius:10px;aspect-ratio:3/2}
 .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
 .ph:hover img{transform:scale(1.035)}
-.duo>.ph{aspect-ratio:4/3}
-.txt{padding-inline:clamp(18px,4vw,64px) max(5vw,18px)}
-.flip .txt{padding-inline:max(5vw,18px) clamp(18px,4vw,64px)}
-.txt p{max-width:58ch;margin-bottom:16px}
-.txt .fun{font-size:clamp(1.25rem,1.9vw,1.6rem);font-weight:800;line-height:1.25;color:var(--a);text-wrap:balance}
-.txt .btn{margin:8px 0 12px}
-dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;margin-top:14px}
-dt{font-size:14px;opacity:.85}dd{font-weight:700;line-height:1.3}
-.txt .btn{margin-right:8px}.txt .btn.k{background:var(--a);color:var(--c);margin-top:22px}
-.txt h3{margin:28px 0 12px}
-.songs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.songs a{display:block;padding:11px 16px;border-radius:999px;background:#fff;text-decoration:none;font-weight:700;font-size:15px;transition:background .25s,color .25s}
-.songs a:hover{background:var(--a);color:#fff}.songs span{font-weight:400}
-.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
-.trio .ph{aspect-ratio:3/2}
-.trio.n2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:1240px}
-.flip .trio.n2{margin-left:auto}
-.more{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px 7vw;padding:clamp(32px,4vw,56px) max(5vw,18px) 0}
-.hist li{display:grid;grid-template-columns:4.2em minmax(0,1fr);margin-bottom:12px;max-width:62ch}
-.hist b{font-weight:900;color:var(--a)}
-blockquote p{font-size:clamp(1.3rem,2.2vw,1.9rem);font-weight:700;line-height:1.25;text-wrap:balance}
-cite{display:block;font-style:normal;margin-top:12px;font-size:15px}
-.cred{padding:clamp(20px,3vw,36px) max(5vw,18px) 0;font-size:14.5px;max-width:100ch;opacity:.92}
-#canta-o-sertao .duo>.ph{aspect-ratio:1}
-#canta-o-sertao .duo{grid-template-columns:minmax(0,65fr) minmax(0,35fr)}
-#janela-aberta .duo{grid-template-columns:minmax(0,56fr) minmax(0,44fr);align-items:center}
-#janela-aberta .trio{max-width:1080px}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.mini.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.work h3{font-size:clamp(1.5rem,2vw,1.85rem);font-weight:800;font-stretch:110%;line-height:1.12;letter-spacing:-.015em}
+.txt p{margin-bottom:12px}
+.txt .fun{font-weight:700;color:var(--k);margin:6px 0 14px}
+dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;margin:18px 0}
+dt{font-size:14px;color:#5d5145}dd{font-weight:700;line-height:1.3}
+.hist{margin:18px 0;font-size:16px;line-height:1.4}
+.hist li{display:grid;grid-template-columns:3.4em minmax(0,1fr);margin-bottom:8px}
+.hist b{color:var(--k)}
+.sg a{text-underline-offset:3px}
+.bts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.work .btn{background:var(--k);color:#fff}
+.work .lin{background:none;color:var(--k);box-shadow:inset 0 0 0 2px var(--k)}
+blockquote{margin-top:20px}
+blockquote p{font-size:1.12rem;font-weight:700;line-height:1.4}
+cite{display:block;font-style:normal;margin-top:4px;font-size:14.5px;color:#5d5145}
+.cred{margin-top:14px;font-size:14px;color:#5d5145}
 
-.novos{background:#0b0706;padding-top:clamp(56px,8vw,110px)}
-.novos h2{font-size:clamp(2.2rem,5.4vw,4.6rem);margin-bottom:clamp(24px,4vw,48px)}
-.pan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.pan article{background:var(--c);color:var(--f);padding:clamp(32px,5vw,72px) max(5vw,18px);display:flex;flex-direction:column;gap:18px;position:relative;overflow:hidden}
-.pan .logo{height:clamp(110px,14vw,190px);width:auto;max-width:100%;object-fit:contain;object-position:0 50%;align-self:flex-start}
-.pan p{max-width:54ch}
-.pan p.k{font-weight:800}
-.tex{grid-column:1/-1;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:end;gap:0 5vw!important;padding-bottom:0!important}
-.tex>div{display:grid;gap:18px;padding-bottom:clamp(32px,5vw,72px)}
-.tex .cid{width:100%;max-width:760px;justify-self:end}
-.est .bird{position:absolute;right:5vw;top:0;height:46%;width:auto;transform-origin:50% 0;animation:sway 6s ease-in-out infinite alternate}
-@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.novos{background:#0b0706;padding-block:var(--v)}
+.pan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pan article{background:var(--c);color:var(--f);padding:clamp(22px,2.6vw,36px);border-radius:16px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.pan .logo{height:110px;width:auto;max-width:100%;object-fit:contain;object-position:0 50%;margin-bottom:6px}
+.pan p.k{font-weight:700}
+.vp{display:inline-block;margin-top:auto;background:var(--f);color:var(--c);font-weight:700;font-size:16px;text-decoration:none;padding:11px 20px;border-radius:999px;transition:transform .25s}.vp:hover{transform:translateY(-3px)}
 
-.plain{padding-block:clamp(56px,8vw,110px)}
+.plain{padding-block:var(--v)}
 .aw{background:#f3e9dc;color:#1d1510}
 .aw ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 6vw}
-.aw li strong{display:block;font-size:clamp(1.6rem,3.2vw,2.7rem);font-weight:900;font-stretch:112%;line-height:1.02;letter-spacing:-.02em;margin-bottom:10px;color:#a8361a}
-.aw h2+ul+h3,.aw .im{margin-top:clamp(40px,5vw,72px)}
+.aw li strong{display:block;font-size:1.3rem;font-weight:800;line-height:1.25;margin-bottom:6px;color:#a8361a}
+.aw h2+ul+h3,.aw .im{margin-top:clamp(30px,3vw,44px)}
 .aw .im ul{margin-top:22px;gap:24px 6vw}
-.aw .im b{display:block;font-size:1.15rem;line-height:1.3}
+.aw .im b{display:block;font-size:1.05rem;line-height:1.3}
 .out ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 5vw}
-.out b{display:block;font-size:1.3rem;font-weight:800;line-height:1.2}
+.out b{display:block;font-size:1.12rem;font-weight:800;line-height:1.2}
 
-.sobre{background:#a8461f;color:#fff6ea;display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);gap:0 5vw;align-items:end;padding-top:clamp(56px,8vw,110px)}
+.sobre{background:#a8461f;color:#fff6ea;display:grid;grid-template-columns:minmax(0,40fr) minmax(0,60fr);gap:0 clamp(28px,4vw,56px);align-items:end;padding-top:var(--v)}
 .sobre img{width:100%;max-width:640px}
-.sobre>div{padding-bottom:clamp(56px,8vw,110px)}
-.sobre h2{font-size:clamp(2.2rem,5.4vw,4.6rem);margin-bottom:28px}
+.sobre>div{padding-bottom:var(--v)}
 .sobre p{max-width:62ch;margin-bottom:16px}
 .sobre h3{margin:30px 0 12px}
 .sobre li{margin-bottom:8px;max-width:62ch}
 .sobre .btn{--f:#fff6ea;--c:#7c2f11;margin-top:18px}
 
-footer{padding-block:clamp(56px,8vw,110px) 48px;background:#000 url(img/barro.webp) right 0 bottom 0/auto 100% no-repeat}
-footer h2{font-size:clamp(2.6rem,7.6vw,7rem);margin-bottom:28px;max-width:10ch}
-.vp{display:inline-block;width:fit-content;justify-self:start;align-self:start;margin-top:18px;background:var(--f);color:var(--c);font-weight:800;text-decoration:none;padding:12px 20px;border-radius:999px;transition:transform .25s}.vp:hover{transform:translateY(-3px)}
+footer{padding-block:var(--v);background:#000 url(img/barro.webp) right 0 bottom 0/auto 100% no-repeat}
 footer .ct{list-style:none;margin:0;padding:0;display:grid;gap:14px;justify-items:start}
-footer .ct a{display:flex;align-items:center;gap:16px;text-decoration:none;font-weight:700;font-size:clamp(1.02rem,1.6vw,1.35rem);overflow-wrap:anywhere}
-footer .ct svg{flex:none;width:52px;height:52px;padding:13px;border-radius:50%;background:#f3e9dc;color:#0b0706;transition:transform .25s}
+footer .ct a{display:flex;align-items:center;gap:16px;text-decoration:none;font-weight:700;font-size:1.08rem;overflow-wrap:anywhere}
+footer .ct svg{flex:none;width:44px;height:44px;padding:11px;border-radius:50%;background:#f3e9dc;color:#0b0706;transition:transform .25s}
 footer .ct a:hover svg{transform:scale(1.08)}
 
 dialog{border:0;padding:0;background:#000;color:#fff;width:100vw;height:100dvh;max-width:none;max-height:none}
@@ -140,27 +120,19 @@ dialog img{width:100%;height:100%;object-fit:contain}
 dialog p{padding:12px 18px 18px;text-align:center;font-size:15px}
 dialog button{position:absolute;right:14px;top:14px;height:46px;padding:0 20px;border:0;border-radius:999px;background:#fff;color:#000;font:800 15px Archivo,sans-serif;cursor:pointer}
 
-@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
-.work h2{animation:slide linear both;animation-timeline:view();animation-range:entry 0% cover 34%}
-.flip h2{animation-name:slider}
-@keyframes slide{from{transform:translateX(-3.5vw)}to{transform:none}}
-@keyframes slider{from{transform:translateX(3.5vw)}to{transform:none}}
-}}
 @media(max-width:820px){
 header{gap:14px;font-size:14px}header nav{gap:14px}
 .hero{grid-template-columns:1fr;min-height:0}
 .hero .face{grid-area:1/1;aspect-ratio:1/1.05}
 .hero .face img{-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
 .hero .say{grid-area:2/1;padding-block:0 48px;margin-top:-14vw}
-h1{font-size:13.6vw}
+h1{font-size:2.5rem}
 .index ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.index li a{padding:14px;font-size:15px}.index .lo{height:120px;margin-bottom:12px}.index .lo img{width:100%}
-.duo,.flip .duo,#canta-o-sertao .duo,#janela-aberta .duo,.more,.pan,.tex,.sobre{grid-template-columns:minmax(0,1fr)!important}
-.flip .duo>.ph{order:0}.flip h2{text-align:left}
-.txt,.flip .txt{padding:28px 18px 0}
-.trio{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:28px;gap:6px}.trio.n3 .ph:first-child{grid-column:1/-1}
+.work,.pan,.sobre{grid-template-columns:minmax(0,1fr)!important}
 .sobre{display:flex;flex-direction:column-reverse;align-items:stretch}.sobre>div{padding-bottom:12px}
-.est .bird{height:132px;right:18px}
-footer{background-size:auto 60%;background-position:right -80px top 0;padding-top:300px}
+footer{background-image:none}
+.work{display:flex;flex-direction:column;gap:10px;align-items:stretch}.fotos{display:contents}.mini{margin-top:0}
+.txt{order:1;margin-top:10px}.work blockquote,.cred{order:2;margin-top:8px}
 }
 @media(max-width:560px){.aw ul{grid-template-columns:minmax(0,1fr)}header nav a:nth-child(2){display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -189,152 +161,148 @@ footer{background-size:auto 60%;background-position:right -80px top 0;padding-to
 <li style="--c:#04388f;--f:#f3f6ff"><a href="o-gato-de-botas/"><span class="lo"><img src="img/p/logo-gato.webp" width="1200" height="842" alt="O Gato de Botas" loading="lazy"></span><span>Musical infantil</span></a></li>
 <li style="--c:#f0b800;--f:#1d1d1b"><a href="vai-dar-samba/"><span class="lo"><img src="img/p/logo-samba.webp" width="1200" height="780" alt="Vai dar Samba" loading="lazy"></span><span>Musical adaptado de O Cortiço</span></a></li>
 <li style="--c:#ef2f82;--f:#fff"><a href="janela-aberta/"><span class="lo"><img src="img/p/logo-janela.webp" width="571" height="550" alt="Janela Aberta" loading="lazy"></span><span>Musical infantil</span></a></li>
+<li style="--c:#5a1022;--f:#fbeedd"><a href="#joao"><span class="lo"><strong>João</strong></span><span>Ator no musical da Cia da Revista</span></a></li>
 <li style="--c:#fff6e3;--f:#1c1a3a"><a href="teixeira/"><span class="lo"><img src="img/p/logo-teixeira.webp" width="1400" height="466" alt="Teixeira" loading="lazy"></span><span>Comédia musical solo</span></a></li>
 <li style="--c:#04498f;--f:#eef6ff"><a href="as-colibris-de-passo-fundo/"><span class="lo"><img src="img/p/logo-colibris.webp" width="1400" height="586" alt="As Colibris de Passo Fundo" loading="lazy"></span><span>Musical com canções de Chiquinha Gonzaga</span></a></li>
 <li style="--c:#dcebfa;--f:#14264d"><a href="estranho-mundo-meu/"><span class="lo"><img src="img/p/logo-estranho.webp" width="521" height="417" alt="Estranho Mundo Meu" loading="lazy"></span><span>Musical sobre amor e autismo</span></a></li>
 <li style="--c:#3a3634;--f:#ececec"><a href="medeia/"><span class="lo"><img src="img/p/logo-medeia.webp" width="725" height="212" alt="Medeia" loading="lazy"></span><span>Tragédia musical</span></a></li>
-<li style="--c:#5a1022;--f:#fbeedd"><a href="#joao"><span class="lo"><strong>João</strong></span><span>Ator no musical da Cia da Revista</span></a></li>
 </ul>
 </section>
-<section class="work " id="joao" style="--c:#5a1022;--f:#fbeedd;--a:#f2b84b">
-<h2>João</h2>
-<div class="duo">
-<a class="ph" href="img/joao-camarim.webp"><img src="img/joao-camarim.webp" width="2000" height="1333" alt="Josinaldo Filho se maquia diante do espelho no camarim de João" loading="lazy" decoding="async"></a>
+<section class="works g">
+<h2>Já apresentados</h2>
+<article class="work" id="canto-ou-nao-conto" style="--k:#0d5c4a">
+<div class="fotos">
+<a class="ph" href="img/canto-menino.webp"><img src="img/canto-menino.webp" width="2000" height="1330" alt="Josinaldo Filho no centro do palco como o Menino sem Nome, com o elenco ao redor" loading="lazy" decoding="async"></a>
+<div class="mini n3"><a class="ph" href="img/canto-guarda-chuva.webp"><img src="img/canto-guarda-chuva.webp" width="1500" height="1072" alt="Elenco canta sob um guarda-chuva colorido" loading="lazy" decoding="async"></a>
+<a class="ph" href="img/canto-velhos.webp"><img src="img/canto-velhos.webp" width="1500" height="998" alt="O Menino sem Nome conversa com o casal de velhos mascarados" loading="lazy" decoding="async"></a>
+<a class="ph" href="img/canto-estandarte.webp"><img src="img/canto-estandarte.webp" width="1500" height="998" alt="Elenco com o estandarte bordado do Balaio de Gente" loading="lazy" decoding="async"></a></div>
+</div>
 <div class="txt">
+<h3>Canto ou Não Conto?</h3>
+<p class="fun">Dramaturgo, diretor, compositor e ator, 2023</p>
+<p>Um Menino sem Nome sai em busca da própria identidade. No caminho encontra figuras das cantigas populares: uma rosa, uma barata, o boi-bumbá, um sapo, um casal de velhos e um pirata ladrão de sonhos. Peça-fábula musicada, com canções originais ao vivo.</p>
+<dl><div><dt>Personagem</dt><dd>Menino sem Nome, protagonista</dd></div><div><dt>Onde</dt><dd>Espaço de Provocação Cultural e praças de São Paulo</dd></div><div><dt>Público</dt><dd>Cerca de 2 mil pessoas</dd></div><div><dt>Duração</dt><dd>60 minutos</dd></div><div><dt>Classificação</dt><dd>Livre</dd></div></dl>
+<ol class="hist"><li><b>2023</b><span>Temporada de estreia no Espaço de Provocação Cultural, na Lapa</span></li><li><b>2023</b><span>Edital Praças da Cultura: 4 apresentações gratuitas em praças das periferias de São Paulo</span></li><li><b>2026</b><span>Selecionado no Festival de Teatro de Pitangueiras (PNAB)</span></li></ol>
+<div class="bts"><a class="btn" href="canto-ou-nao-conto/">Levar para o seu evento</a><a class="btn lin" href="https://youtu.be/kms-EUVEv50" target="_blank" rel="noopener">Assistir ao vídeo</a></div>
+</div>
+</article>
+<article class="work" id="baiao-de-dois" style="--k:#b3240f">
+<div class="fotos">
+<a class="ph" href="img/baiao-dupla.webp"><img src="img/baiao-dupla.webp" width="2000" height="1333" alt="Dois cangaceiros de figurino jeans em cena de Baião de Dois" loading="lazy" decoding="async"></a>
+<div class="mini n3"><a class="ph" href="img/baiao-jornal.webp"><img src="img/baiao-jornal.webp" width="1280" height="853" alt="Elenco segura jornais com a manchete Lampião" loading="lazy" decoding="async"></a>
+<a class="ph" href="img/baiao-padre.webp"><img src="img/baiao-padre.webp" width="1280" height="853" alt="Padre Ciço e Cipó em cena cômica" loading="lazy" decoding="async"></a>
+<a class="ph" href="img/baiao-plateia.webp"><img src="img/baiao-plateia.webp" width="1600" height="1200" alt="Elenco posa diante da plateia lotada" loading="lazy" decoding="async"></a></div>
+<blockquote><p>“Roteiro maravilhoso. Figurino lindo. Iluminação e som perfeitos.”</p><cite>Depoimento do público</cite></blockquote>
+<p class="cred">Fotos: Ouriques Produtora e Gui Jesus.</p>
+</div>
+<div class="txt">
+<h3>Baião de Dois</h3>
+<p class="fun">Dramaturgo, diretor, compositor e ator, 2022</p>
+<p>Lampião e Maria Bonita em uma tragicomédia musical inspirada no cordel. A história real é só o ponto de partida para falar de paixão, religiosidade, injustiça social e da vida no cangaço. São 15 canções originais, com violão e percussão ao vivo.</p>
+<dl><div><dt>Personagens</dt><dd>Lampião e Cipó</dd></div><div><dt>Onde</dt><dd>Fábrica de Cultura do Belém e Espaço de Provocação Cultural, São Paulo</dd></div><div><dt>Público</dt><dd>Cerca de 2 mil pessoas</dd></div><div><dt>Duração</dt><dd>60 minutos</dd></div><div><dt>Classificação</dt><dd>10 anos</dd></div></dl>
+<ol class="hist"><li><b>2022</b><span>Estreia gratuita na Fábrica de Cultura do Belém e temporada no Espaço de Provocação Cultural</span></li><li><b>2023</b><span>Nova temporada e apresentação gratuita no festival Satyrianas</span></li><li><b>2026</b><span>1º lugar na seleção do Festival de Teatro de Pitangueiras (PNAB)</span></li><li><b>2026</b><span>Contemplado pela PNAB em São Bernardo do Campo</span></li><li><b>2026</b><span>Selecionado para ocupação de ensaios no Complexo Cultural Funarte SP</span></li></ol>
+<div class="bts"><a class="btn" href="baiao-de-dois/">Levar para o seu evento</a><a class="btn lin" href="https://youtu.be/GXdIUP-NTEo" target="_blank" rel="noopener">Assistir ao vídeo</a></div>
+</div>
+</article>
+<article class="work" id="canta-o-sertao" style="--k:#a3301a">
+<div class="fotos">
+<a class="ph" href="img/sertao.webp"><img src="img/sertao.webp" width="742" height="742" alt="Josinaldo Filho canta ao microfone, de perfil" loading="lazy" decoding="async"></a>
+</div>
+<div class="txt">
+<h3>Josinaldo Filho Canta o Sertão</h3>
+<p class="fun">Cantor, direção e produção, 2023</p>
+<p>Show que revisita Luiz Gonzaga, Jackson do Pandeiro e outros compositores nordestinos em xote, baião e arrasta-pé. Entre as canções, Josinaldo conta histórias do Sertão da Paraíba, onde nasceu.</p>
+<dl><div><dt>Onde</dt><dd>Casa de Cultura Hip Hop Leste, São Paulo</dd></div><div><dt>Público</dt><dd>Mais de mil pessoas</dd></div><div><dt>Duração</dt><dd>60 a 120 minutos</dd></div><div><dt>Classificação</dt><dd>Livre</dd></div></dl>
+<p class="sg"><b>Trechos em vídeo</b> <a href="https://youtube.com/shorts/zFW34wfk9no" target="_blank" rel="noopener">Espumas ao Vento</a>, <a href="https://youtube.com/shorts/zGkMaGYt59Q" target="_blank" rel="noopener">Olha pro Céu</a>, <a href="https://youtube.com/shorts/hefShl4U4Xo" target="_blank" rel="noopener">O Xote das Meninas</a>, <a href="https://youtube.com/shorts/3bgHJIh6kn8" target="_blank" rel="noopener">Asa Branca, trecho 1</a>, <a href="https://youtube.com/shorts/JG4Yl2V2q7k" target="_blank" rel="noopener">Lamento Sertanejo</a>, <a href="https://youtube.com/shorts/pPe_DwguV7Y" target="_blank" rel="noopener">Asa Branca, trecho 2</a></p>
+<div class="bts"><a class="btn" href="https://josinaldoalvesfilho-gif.github.io/canta_o_sertao/">Conhecer a página do show</a></div>
+</div>
+</article>
+<article class="work" id="ele-parecia-tao-bem" style="--k:#7d5a00">
+<div class="fotos">
+<a class="ph" href="img/bem-roger.webp"><img src="img/bem-roger.webp" width="1520" height="1140" alt="Josinaldo Filho como Roger, com uma taça na mão, diante de um painel escrito à mão" loading="lazy" decoding="async"></a>
+<div class="mini n3"><a class="ph" href="img/bem-ponte.webp"><img src="img/bem-ponte.webp" width="1600" height="1067" alt="Artur sob um facho de luz, cercado pelo coro" loading="lazy" decoding="async"></a>
+<a class="ph" href="img/bem-elenco.webp"><img src="img/bem-elenco.webp" width="1280" height="1139" alt="Elenco de Ele Parecia Tão Bem olha para o alto" loading="lazy" decoding="async"></a>
+<a class="ph" href="img/bem-mae.webp"><img src="img/bem-mae.webp" width="1500" height="1000" alt="Artur e a mãe frente a frente" loading="lazy" decoding="async"></a></div>
+<blockquote><p>“Mais uma vez vocês emocionaram e transmitiram de forma ímpar e sensível a mensagem de “tentar mais uma vez”.”</p><cite>Depoimento do público</cite></blockquote>
+<p class="cred">Letras: Josinaldo Filho. Arranjos: Jéssica Sifuentes. Fotos: Vanessa Cristina e Wesley Nascimento.</p>
+</div>
+<div class="txt">
+<h3>Ele Parecia Tão Bem</h3>
+<p class="fun">Dramaturgo, compositor e ator, 2019</p>
+<p>Prestes a se jogar de uma ponte, o jovem Artur tenta responder às perguntas que o levaram até ali. Drama musical autoral sobre depressão, pressão social e falta de afeto, escrito a partir de depoimentos reais, com bate-papo com psicólogos após as sessões.</p>
+<dl><div><dt>Personagem</dt><dd>Roger</dd></div><div><dt>Onde</dt><dd>Teatro UMC, São Paulo</dd></div><div><dt>Público</dt><dd>Cerca de 5 mil pessoas</dd></div><div><dt>Duração</dt><dd>60 minutos</dd></div><div><dt>Classificação</dt><dd>12 anos</dd></div></dl>
+<ol class="hist"><li><b>2019</b><span>Estreia no Teatro UMC</span></li><li><b>2020</b><span>Apresentação no Teatro Aspro, em Osasco</span></li><li><b>2021</b><span>Festival A Dona da Casa (RJ): 3º lugar como Melhor Espetáculo e prêmio de Melhor Direção Musical</span></li></ol>
+<div class="bts"><a class="btn" href="ele-parecia-tao-bem/">Levar para o seu evento</a></div>
+</div>
+</article>
+<article class="work" id="o-gato-de-botas" style="--k:#12399a">
+<div class="fotos">
+<a class="ph" href="img/gato-coronel.webp"><img src="img/gato-coronel.webp" width="2000" height="1325" alt="Josinaldo Filho como o Coronel, de farda verde e faixa vermelha" loading="lazy" decoding="async"></a>
+<div class="mini n3"><a class="ph" href="img/gato-lua.webp"><img src="img/gato-lua.webp" width="1500" height="993" alt="Manoel e o Gato sentados de costas um para o outro" loading="lazy" decoding="async"></a>
+<a class="ph" href="img/gato-aves.webp"><img src="img/gato-aves.webp" width="1500" height="1463" alt="Três pássaros conversam sob a lua" loading="lazy" decoding="async"></a>
+<a class="ph" href="img/gato-elenco.webp"><img src="img/gato-elenco.webp" width="1500" height="1140" alt="Gato, Manoel e coro em número musical" loading="lazy" decoding="async"></a></div>
+<p class="cred">Fotos: Wesley Nascimento.</p>
+</div>
+<div class="txt">
+<h3>O Gato de Botas</h3>
+<p class="fun">Adaptador, compositor e ator, 2019</p>
+<p>O clássico ganha sotaque brasileiro. Nesta versão musical, o Gato precisa casar seu mestre Manoel com Maria, filha única do Coronel mais temido da região, em uma viagem que vai do sertão à cidade.</p>
+<dl><div><dt>Personagem</dt><dd>Coronel</dd></div><div><dt>Onde</dt><dd>Teatro UMC, São Paulo</dd></div><div><dt>Público</dt><dd>Cerca de 2 mil pessoas</dd></div><div><dt>Duração</dt><dd>60 minutos</dd></div><div><dt>Classificação</dt><dd>Livre</dd></div></dl>
+<div class="bts"><a class="btn" href="o-gato-de-botas/">Levar para o seu evento</a><a class="btn lin" href="https://youtu.be/DGQqy-wJloo" target="_blank" rel="noopener">Assistir ao vídeo</a></div>
+</div>
+</article>
+<article class="work" id="vai-dar-samba" style="--k:#a01818">
+<div class="fotos">
+<a class="ph" href="img/samba-elenco.webp"><img src="img/samba-elenco.webp" width="2000" height="1182" alt="Elenco de Vai dar Samba em linha diante da projeção de um morro" loading="lazy" decoding="async"></a>
+<div class="mini n2"><a class="ph" href="img/samba-louco.webp"><img src="img/samba-louco.webp" width="1500" height="1053" alt="Josinaldo Filho, de paletó xadrez, contracena em Vai dar Samba" loading="lazy" decoding="async"></a>
+<a class="ph" href="img/samba-coro.webp"><img src="img/samba-coro.webp" width="960" height="717" alt="Coro canta e ergue panelas e bacias" loading="lazy" decoding="async"></a></div>
+</div>
+<div class="txt">
+<h3>Vai dar Samba</h3>
+<p class="fun">Adaptador e ator, 2019</p>
+<p>Adaptação musical de O Cortiço, de Aluísio Azevedo, embalada por canções de Noel Rosa em domínio público. A montagem aproxima o romance da fala do povo sem perder a riqueza da obra e serve de apoio a estudantes que precisam conhecê-la.</p>
+<dl><div><dt>Personagem</dt><dd>O Louco</dd></div><div><dt>Onde</dt><dd>Teatro Municipal de Osasco e Teatro UMC, São Paulo</dd></div><div><dt>Público</dt><dd>Cerca de mil pessoas</dd></div><div><dt>Duração</dt><dd>90 minutos</dd></div><div><dt>Classificação</dt><dd>16 anos</dd></div></dl>
+<div class="bts"><a class="btn" href="vai-dar-samba/">Levar para o seu evento</a><a class="btn lin" href="https://youtu.be/2gkafbJFgoQ" target="_blank" rel="noopener">Assistir ao vídeo</a></div>
+</div>
+</article>
+<article class="work" id="janela-aberta" style="--k:#c4176a">
+<div class="fotos">
+<a class="ph" href="img/janela-danca.webp"><img src="img/janela-danca.webp" width="866" height="554" alt="Elenco dança diante de uma cortina rosa em Janela Aberta" loading="lazy" decoding="async"></a>
+<div class="mini n2"><a class="ph" href="img/janela-fafa.webp"><img src="img/janela-fafa.webp" width="847" height="560" alt="Personagem de rosto branco e colete colorido" loading="lazy" decoding="async"></a>
+<a class="ph" href="img/janela-bolo.webp"><img src="img/janela-bolo.webp" width="863" height="617" alt="Personagens seguram um bolo de aniversário" loading="lazy" decoding="async"></a></div>
+</div>
+<div class="txt">
+<h3>Janela Aberta</h3>
+<p class="fun">Dramaturgo, compositor e ator, 2015</p>
+<p>A janela da casa 9 tem muita história para contar. Clara, uma menina curiosa, descobre que não terá a festa de aniversário que esperava e recebe a visita de Caco, Dora e Fafá, três amigos vindos de um reino distante. Musical infantil.</p>
+<dl><div><dt>Personagem</dt><dd>Fafá</dd></div><div><dt>Onde</dt><dd>Teatro Jorge Amado, Carapicuíba, e Teatro Glória Giglio, Osasco</dd></div><div><dt>Público</dt><dd>Cerca de 500 pessoas</dd></div><div><dt>Duração</dt><dd>60 minutos</dd></div><div><dt>Classificação</dt><dd>Livre</dd></div></dl>
+<div class="bts"><a class="btn" href="janela-aberta/">Levar para o seu evento</a><a class="btn lin" href="https://youtu.be/zfNVRfk1kAk" target="_blank" rel="noopener">Assistir ao vídeo</a></div>
+</div>
+</article>
+<article class="work" id="joao" style="--k:#5a1022">
+<div class="fotos">
+<a class="ph" href="img/joao-camarim.webp"><img src="img/joao-camarim.webp" width="2000" height="1333" alt="Josinaldo Filho se maquia diante do espelho no camarim de João" loading="lazy" decoding="async"></a>
+<div class="mini n3"><a class="ph" href="img/joao-cena.webp"><img src="img/joao-cena.webp" width="1500" height="1000" alt="Dois atores em cena sob luz azul no musical João" loading="lazy" decoding="async"></a>
+<a class="ph" href="img/joao-flor.webp"><img src="img/joao-flor.webp" width="1092" height="1500" alt="Figura coberta por uma grande flor vermelha em cena de João" loading="lazy" decoding="async"></a>
+<a class="ph" href="img/joao-coxia.webp"><img src="img/joao-coxia.webp" width="1500" height="1000" alt="Elenco de João no camarim antes de entrar em cena" loading="lazy" decoding="async"></a></div>
+</div>
+<div class="txt">
+<h3>João</h3>
 <p class="fun">Ator, 2025</p>
 <p>Musical original da Cia da Revista, com direção de Kleber Montanheiro, dramaturgia de Marcelo Marcus Fonseca, letras de Vitor Rocha e música de Marco França. Encerra a trilogia Conexão São Paulo Pernambuco, depois de Nossos Ossos e Tatuagem.</p>
 <p>O musical foi indicado a Melhor Musical Brasileiro no Prêmio Bibi Ferreira e a Destaque Musical Brasileiro no Prêmio DID 2025.</p>
 <dl><div><dt>Personagens</dt><dd>Lêdo Ivo e coro</dd></div><div><dt>Onde</dt><dd>Espaço Cia da Revista, São Paulo</dd></div><div><dt>Público</dt><dd>Cerca de 2 mil pessoas</dd></div></dl>
 </div>
-</div>
-<div class="trio n3"><a class="ph" href="img/joao-cena.webp"><img src="img/joao-cena.webp" width="1500" height="1000" alt="Dois atores em cena sob luz azul no musical João" loading="lazy" decoding="async"></a>
-<a class="ph" href="img/joao-flor.webp"><img src="img/joao-flor.webp" width="1092" height="1500" alt="Figura coberta por uma grande flor vermelha em cena de João" loading="lazy" decoding="async"></a>
-<a class="ph" href="img/joao-coxia.webp"><img src="img/joao-coxia.webp" width="1500" height="1000" alt="Elenco de João no camarim antes de entrar em cena" loading="lazy" decoding="async"></a></div>
+</article>
 </section>
-<section class="work flip" id="canta-o-sertao" style="--c:#e9dcc3;--f:#1d1510;--a:#a3301a">
-<h2>Josinaldo Filho Canta o Sertão</h2>
-<div class="duo">
-<a class="ph" href="img/sertao.webp"><img src="img/sertao.webp" width="742" height="742" alt="Josinaldo Filho canta ao microfone, de perfil" loading="lazy" decoding="async"></a>
-<div class="txt">
-<p class="fun">Cantor, direção e produção, 2023</p>
-<p>Show que revisita Luiz Gonzaga, Jackson do Pandeiro e outros compositores nordestinos em xote, baião e arrasta-pé. Entre as canções, Josinaldo conta histórias do Sertão da Paraíba, onde nasceu.</p>
-<dl><div><dt>Onde</dt><dd>Casa de Cultura Hip Hop Leste, São Paulo</dd></div><div><dt>Público</dt><dd>Mais de mil pessoas</dd></div><div><dt>Duração</dt><dd>60 a 120 minutos</dd></div><div><dt>Classificação</dt><dd>Livre</dd></div></dl>
-<h3>Assista a trechos</h3>
-<ul class="songs"><li><a href="https://youtube.com/shorts/zFW34wfk9no" target="_blank" rel="noopener">Espumas ao Vento <span>0:57</span></a></li><li><a href="https://youtube.com/shorts/zGkMaGYt59Q" target="_blank" rel="noopener">Olha pro Céu <span>0:53</span></a></li><li><a href="https://youtube.com/shorts/hefShl4U4Xo" target="_blank" rel="noopener">O Xote das Meninas <span>0:42</span></a></li><li><a href="https://youtube.com/shorts/3bgHJIh6kn8" target="_blank" rel="noopener">Asa Branca, trecho 1 <span>0:25</span></a></li><li><a href="https://youtube.com/shorts/JG4Yl2V2q7k" target="_blank" rel="noopener">Lamento Sertanejo <span>0:36</span></a></li><li><a href="https://youtube.com/shorts/pPe_DwguV7Y" target="_blank" rel="noopener">Asa Branca, trecho 2 <span>0:19</span></a></li></ul>
-<a class="btn" href="https://josinaldoalvesfilho-gif.github.io/canta_o_sertao/" target="_blank" rel="noopener">Conhecer a página do show</a>
-<a class="btn k" href="https://josinaldoalvesfilho-gif.github.io/canta_o_sertao/#ficha">Ficha técnica e rider</a>
-</div>
-</div>
-</section>
-<section class="work " id="canto-ou-nao-conto" style="--c:#0d5c4a;--f:#fff8e6;--a:#ffd34d">
-<h2>Canto ou Não Conto?</h2>
-<div class="duo">
-<a class="ph" href="img/canto-menino.webp"><img src="img/canto-menino.webp" width="2000" height="1330" alt="Josinaldo Filho no centro do palco como o Menino sem Nome, com o elenco ao redor" loading="lazy" decoding="async"></a>
-<div class="txt">
-<p class="fun">Dramaturgo, diretor, compositor e ator, 2023</p>
-<p>Um Menino sem Nome sai em busca da própria identidade. No caminho encontra figuras das cantigas populares: uma rosa, uma barata, o boi-bumbá, um sapo, um casal de velhos e um pirata ladrão de sonhos. Peça-fábula musicada, com canções originais ao vivo.</p>
-<a class="btn" href="https://youtu.be/kms-EUVEv50" target="_blank" rel="noopener">Assistir ao espetáculo completo</a>
-<dl><div><dt>Personagem</dt><dd>Menino sem Nome, protagonista</dd></div><div><dt>Onde</dt><dd>Espaço de Provocação Cultural e praças de São Paulo</dd></div><div><dt>Público</dt><dd>Cerca de 2 mil pessoas</dd></div><div><dt>Duração</dt><dd>60 minutos</dd></div><div><dt>Classificação</dt><dd>Livre</dd></div></dl>
-<a class="btn k" href="canto-ou-nao-conto/">Levar para o seu evento</a>
-</div>
-</div>
-<div class="trio n3"><a class="ph" href="img/canto-guarda-chuva.webp"><img src="img/canto-guarda-chuva.webp" width="1500" height="1072" alt="Elenco canta sob um guarda-chuva colorido" loading="lazy" decoding="async"></a>
-<a class="ph" href="img/canto-velhos.webp"><img src="img/canto-velhos.webp" width="1500" height="998" alt="O Menino sem Nome conversa com o casal de velhos mascarados" loading="lazy" decoding="async"></a>
-<a class="ph" href="img/canto-estandarte.webp"><img src="img/canto-estandarte.webp" width="1500" height="998" alt="Elenco com o estandarte bordado do Balaio de Gente" loading="lazy" decoding="async"></a></div>
-<div class="more"><ol class="hist"><li><b>2023</b> Temporada de estreia no Espaço de Provocação Cultural, na Lapa</li><li><b>2023</b> Edital Praças da Cultura: 4 apresentações gratuitas em praças das periferias de São Paulo</li><li><b>2026</b> Selecionado no Festival de Teatro de Pitangueiras (PNAB)</li></ol></div>
-</section>
-<section class="work flip" id="baiao-de-dois" style="--c:#b3240f;--f:#fff4e2;--a:#ffcf3f">
-<h2>Baião de Dois</h2>
-<div class="duo">
-<a class="ph" href="img/baiao-dupla.webp"><img src="img/baiao-dupla.webp" width="2000" height="1333" alt="Dois cangaceiros de figurino jeans em cena de Baião de Dois" loading="lazy" decoding="async"></a>
-<div class="txt">
-<p class="fun">Dramaturgo, diretor, compositor e ator, 2022</p>
-<p>Lampião e Maria Bonita em uma tragicomédia musical inspirada no cordel. A história real é só o ponto de partida para falar de paixão, religiosidade, injustiça social e da vida no cangaço. São 15 canções originais, com violão e percussão ao vivo.</p>
-<a class="btn" href="https://youtu.be/GXdIUP-NTEo" target="_blank" rel="noopener">Assistir ao espetáculo completo</a>
-<dl><div><dt>Personagens</dt><dd>Lampião e Cipó</dd></div><div><dt>Onde</dt><dd>Fábrica de Cultura do Belém e Espaço de Provocação Cultural, São Paulo</dd></div><div><dt>Público</dt><dd>Cerca de 2 mil pessoas</dd></div><div><dt>Duração</dt><dd>60 minutos</dd></div><div><dt>Classificação</dt><dd>10 anos</dd></div></dl>
-<a class="btn k" href="baiao-de-dois/">Levar para o seu evento</a>
-</div>
-</div>
-<div class="trio n3"><a class="ph" href="img/baiao-jornal.webp"><img src="img/baiao-jornal.webp" width="1280" height="853" alt="Elenco segura jornais com a manchete Lampião" loading="lazy" decoding="async"></a>
-<a class="ph" href="img/baiao-padre.webp"><img src="img/baiao-padre.webp" width="1280" height="853" alt="Padre Ciço e Cipó em cena cômica" loading="lazy" decoding="async"></a>
-<a class="ph" href="img/baiao-plateia.webp"><img src="img/baiao-plateia.webp" width="1600" height="1200" alt="Elenco posa diante da plateia lotada" loading="lazy" decoding="async"></a></div>
-<div class="more"><ol class="hist"><li><b>2022</b> Estreia gratuita na Fábrica de Cultura do Belém e temporada no Espaço de Provocação Cultural</li><li><b>2023</b> Nova temporada e apresentação gratuita no festival Satyrianas</li><li><b>2026</b> 1º lugar na seleção do Festival de Teatro de Pitangueiras (PNAB)</li><li><b>2026</b> Contemplado pela PNAB em São Bernardo do Campo</li><li><b>2026</b> Selecionado para ocupação de ensaios no Complexo Cultural Funarte SP</li></ol><blockquote><p>“Roteiro maravilhoso. Figurino lindo. Iluminação e som perfeitos.”</p><cite>Depoimento do público</cite></blockquote></div>
-<p class="cred">Fotos: Ouriques Produtora e Gui Jesus.</p>
-</section>
-<section class="work " id="ele-parecia-tao-bem" style="--c:#ffcc12;--f:#17130a;--a:#17130a">
-<h2>Ele Parecia Tão Bem</h2>
-<div class="duo">
-<a class="ph" href="img/bem-roger.webp"><img src="img/bem-roger.webp" width="1520" height="1140" alt="Josinaldo Filho como Roger, com uma taça na mão, diante de um painel escrito à mão" loading="lazy" decoding="async"></a>
-<div class="txt">
-<p class="fun">Dramaturgo, compositor e ator, 2019</p>
-<p>Prestes a se jogar de uma ponte, o jovem Artur tenta responder às perguntas que o levaram até ali. Drama musical autoral sobre depressão, pressão social e falta de afeto, escrito a partir de depoimentos reais, com bate-papo com psicólogos após as sessões.</p>
-<dl><div><dt>Personagem</dt><dd>Roger</dd></div><div><dt>Onde</dt><dd>Teatro UMC, São Paulo</dd></div><div><dt>Público</dt><dd>Cerca de 5 mil pessoas</dd></div><div><dt>Duração</dt><dd>60 minutos</dd></div><div><dt>Classificação</dt><dd>12 anos</dd></div></dl>
-<a class="btn k" href="ele-parecia-tao-bem/">Levar para o seu evento</a>
-</div>
-</div>
-<div class="trio n3"><a class="ph" href="img/bem-ponte.webp"><img src="img/bem-ponte.webp" width="1600" height="1067" alt="Artur sob um facho de luz, cercado pelo coro" loading="lazy" decoding="async"></a>
-<a class="ph" href="img/bem-elenco.webp"><img src="img/bem-elenco.webp" width="1280" height="1139" alt="Elenco de Ele Parecia Tão Bem olha para o alto" loading="lazy" decoding="async"></a>
-<a class="ph" href="img/bem-mae.webp"><img src="img/bem-mae.webp" width="1500" height="1000" alt="Artur e a mãe frente a frente" loading="lazy" decoding="async"></a></div>
-<div class="more"><ol class="hist"><li><b>2019</b> Estreia no Teatro UMC</li><li><b>2020</b> Apresentação no Teatro Aspro, em Osasco</li><li><b>2021</b> Festival A Dona da Casa (RJ): 3º lugar como Melhor Espetáculo e prêmio de Melhor Direção Musical</li></ol><blockquote><p>“Mais uma vez vocês emocionaram e transmitiram de forma ímpar e sensível a mensagem de “tentar mais uma vez”.”</p><cite>Depoimento do público</cite></blockquote></div>
-<p class="cred">Letras: Josinaldo Filho. Arranjos: Jéssica Sifuentes. Fotos: Vanessa Cristina e Wesley Nascimento.</p>
-</section>
-<section class="work flip" id="o-gato-de-botas" style="--c:#12399a;--f:#f3f4ff;--a:#ffb52e">
-<h2>O Gato de Botas</h2>
-<div class="duo">
-<a class="ph" href="img/gato-coronel.webp"><img src="img/gato-coronel.webp" width="2000" height="1325" alt="Josinaldo Filho como o Coronel, de farda verde e faixa vermelha" loading="lazy" decoding="async"></a>
-<div class="txt">
-<p class="fun">Adaptador, compositor e ator, 2019</p>
-<p>O clássico ganha sotaque brasileiro. Nesta versão musical, o Gato precisa casar seu mestre Manoel com Maria, filha única do Coronel mais temido da região, em uma viagem que vai do sertão à cidade.</p>
-<a class="btn" href="https://youtu.be/DGQqy-wJloo" target="_blank" rel="noopener">Assistir ao espetáculo completo</a>
-<dl><div><dt>Personagem</dt><dd>Coronel</dd></div><div><dt>Onde</dt><dd>Teatro UMC, São Paulo</dd></div><div><dt>Público</dt><dd>Cerca de 2 mil pessoas</dd></div><div><dt>Duração</dt><dd>60 minutos</dd></div><div><dt>Classificação</dt><dd>Livre</dd></div></dl>
-<a class="btn k" href="o-gato-de-botas/">Levar para o seu evento</a>
-</div>
-</div>
-<div class="trio n3"><a class="ph" href="img/gato-lua.webp"><img src="img/gato-lua.webp" width="1500" height="993" alt="Manoel e o Gato sentados de costas um para o outro" loading="lazy" decoding="async"></a>
-<a class="ph" href="img/gato-aves.webp"><img src="img/gato-aves.webp" width="1500" height="1463" alt="Três pássaros conversam sob a lua" loading="lazy" decoding="async"></a>
-<a class="ph" href="img/gato-elenco.webp"><img src="img/gato-elenco.webp" width="1500" height="1140" alt="Gato, Manoel e coro em número musical" loading="lazy" decoding="async"></a></div>
-<p class="cred">Fotos: Wesley Nascimento.</p>
-</section>
-<section class="work " id="vai-dar-samba" style="--c:#9fd6e3;--f:#10222b;--a:#8a1f1f">
-<h2>Vai dar Samba</h2>
-<div class="duo">
-<a class="ph" href="img/samba-elenco.webp"><img src="img/samba-elenco.webp" width="2000" height="1182" alt="Elenco de Vai dar Samba em linha diante da projeção de um morro" loading="lazy" decoding="async"></a>
-<div class="txt">
-<p class="fun">Adaptador e ator, 2019</p>
-<p>Adaptação musical de O Cortiço, de Aluísio Azevedo, embalada por canções de Noel Rosa em domínio público. A montagem aproxima o romance da fala do povo sem perder a riqueza da obra e serve de apoio a estudantes que precisam conhecê-la.</p>
-<a class="btn" href="https://youtu.be/2gkafbJFgoQ" target="_blank" rel="noopener">Assistir ao espetáculo completo</a>
-<dl><div><dt>Personagem</dt><dd>O Louco</dd></div><div><dt>Onde</dt><dd>Teatro Municipal de Osasco e Teatro UMC, São Paulo</dd></div><div><dt>Público</dt><dd>Cerca de mil pessoas</dd></div><div><dt>Duração</dt><dd>90 minutos</dd></div><div><dt>Classificação</dt><dd>16 anos</dd></div></dl>
-<a class="btn k" href="vai-dar-samba/">Levar para o seu evento</a>
-</div>
-</div>
-<div class="trio n2"><a class="ph" href="img/samba-louco.webp"><img src="img/samba-louco.webp" width="1500" height="1053" alt="Josinaldo Filho, de paletó xadrez, contracena em Vai dar Samba" loading="lazy" decoding="async"></a>
-<a class="ph" href="img/samba-coro.webp"><img src="img/samba-coro.webp" width="960" height="717" alt="Coro canta e ergue panelas e bacias" loading="lazy" decoding="async"></a></div>
-</section>
-<section class="work flip" id="janela-aberta" style="--c:#c4176a;--f:#fff3f8;--a:#ffdc3a">
-<h2>Janela Aberta</h2>
-<div class="duo">
-<a class="ph" href="img/janela-danca.webp"><img src="img/janela-danca.webp" width="866" height="554" alt="Elenco dança diante de uma cortina rosa em Janela Aberta" loading="lazy" decoding="async"></a>
-<div class="txt">
-<p class="fun">Dramaturgo, compositor e ator, 2015</p>
-<p>A janela da casa 9 tem muita história para contar. Clara, uma menina curiosa, descobre que não terá a festa de aniversário que esperava e recebe a visita de Caco, Dora e Fafá, três amigos vindos de um reino distante. Musical infantil.</p>
-<a class="btn" href="https://youtu.be/zfNVRfk1kAk" target="_blank" rel="noopener">Assistir ao espetáculo completo</a>
-<dl><div><dt>Personagem</dt><dd>Fafá</dd></div><div><dt>Onde</dt><dd>Teatro Jorge Amado, Carapicuíba, e Teatro Glória Giglio, Osasco</dd></div><div><dt>Público</dt><dd>Cerca de 500 pessoas</dd></div><div><dt>Duração</dt><dd>60 minutos</dd></div><div><dt>Classificação</dt><dd>Livre</dd></div></dl>
-<a class="btn k" href="janela-aberta/">Levar para o seu evento</a>
-</div>
-</div>
-<div class="trio n2"><a class="ph" href="img/janela-fafa.webp"><img src="img/janela-fafa.webp" width="847" height="560" alt="Personagem de rosto branco e colete colorido" loading="lazy" decoding="async"></a>
-<a class="ph" href="img/janela-bolo.webp"><img src="img/janela-bolo.webp" width="863" height="617" alt="Personagens seguram um bolo de aniversário" loading="lazy" decoding="async"></a></div>
-</section>
-
-<section class="novos" id="outros-projetos">
-<h2 class="g">Outros projetos autorais</h2>
+<section class="novos g" id="outros-projetos">
+<h2>Projetos a montar</h2>
 <div class="pan">
-<article class="tex" id="teixeira" style="--c:#fff6e3;--f:#1c1a3a">
-<div><img class="logo" src="img/logo-teixeira.webp" width="1200" height="400" alt="Teixeira" loading="lazy">
+<article id="teixeira" style="--c:#fff6e3;--f:#1c1a3a">
+<img class="logo" src="img/logo-teixeira.webp" width="1200" height="400" alt="Teixeira" loading="lazy">
 <p>Teixeira, no Sertão da Paraíba, é a protagonista. Nascido na cidade, Josinaldo transforma suas memórias em uma comédia musical solo sobre as vozes, os afetos e as contradições de sua terra natal, com um ator para muitos personagens.</p>
 <p class="k">Texto, músicas e atuação. 60 minutos, 10 anos.</p>
-<a class="vp" href="teixeira/">Ver o projeto</a></div>
-<img class="cid" src="img/arte-teixeira.webp" width="1500" height="761" alt="Ilustração de uma cidade colorida do Sertão, com sol, igreja, casas e mandacaru" loading="lazy">
+<a class="vp" href="teixeira/">Ver o projeto</a>
 </article>
 <article id="as-colibris-de-passo-fundo" style="--c:#064a96;--f:#eef6ff">
 <img class="logo" src="img/logo-colibris.webp" width="1200" height="503" alt="As Colibris de Passo Fundo" loading="lazy">
@@ -342,15 +310,14 @@ footer{background-size:auto 60%;background-position:right -80px top 0;padding-to
 <p class="k">Texto e direção. Musical, 80 minutos, 10 anos.</p>
 <a class="vp" href="as-colibris-de-passo-fundo/">Ver o projeto</a>
 </article>
-<article class="est" id="estranho-mundo-meu" style="--c:#dcebfa;--f:#14264d">
+<article id="estranho-mundo-meu" style="--c:#dcebfa;--f:#14264d">
 <img class="logo" src="img/logo-estranho.webp" width="521" height="417" alt="Estranho Mundo Meu" loading="lazy">
-<img class="bird" src="img/gaiola.webp" width="500" height="1103" alt="" loading="lazy">
 <p>Sofia é uma garota autista que está se tornando mulher. Com os amigos Afonso, também autista, e Taco, ela descobre o amor, a independência e as diferentes formas de ser amada.</p>
 <p class="k">Texto e músicas. Musical, 60 minutos, livre.</p>
 <a class="vp" href="estranho-mundo-meu/">Ver o projeto</a>
 </article>
-<article id="medeia" style="--c:#1c1a1a;--f:#f3ece2;grid-column:1/-1">
-<img class="logo" src="img/logo-medeia.webp" width="725" height="212" alt="Medeia, musical" loading="lazy" style="height:auto;width:min(100%,440px)">
+<article id="medeia" style="--c:#1c1a1a;--f:#f3ece2">
+<img class="logo" src="img/logo-medeia.webp" width="725" height="212" alt="Medeia, musical" loading="lazy">
 <p>A tragédia de Eurípides em versão musical. Traída por Jasão, Medeia recusa a submissão em um mundo dominado por homens e transforma a própria voz em força e vingança.</p>
 <p class="k">Texto, letras e músicas. Tragédia musical, 60 minutos, 10 anos.</p>
 <a class="vp" href="medeia/">Ver o projeto</a>
