@@ -15,7 +15,7 @@
 <style>
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;--v:clamp(48px,5.5vw,80px);background:#0b0706;color:#f3e9dc;font:400 17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+body{margin:0;--v:clamp(34px,3.4vw,50px);background:#0b0706;color:#f3e9dc;font:400 17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 h1,h2,h3,p,dl,dd,ol,ul,blockquote{margin:0;padding:0}
@@ -32,34 +32,35 @@ header>a{font-weight:900;font-stretch:118%;margin-right:auto;white-space:nowrap}
 header nav{display:flex;gap:22px}
 header nav a:hover{color:#f0a35e}
 
-.hero{position:relative;min-height:min(620px,calc(100svh - 56px));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,46%);align-items:center;overflow:hidden}
+.hero{position:relative;min-height:clamp(380px,33vw,500px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,50%);align-items:center;overflow:hidden}
 .hero .face{grid-area:1/2;align-self:stretch;position:relative}
-.hero .face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 22%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%);animation:zoom 9s ease-out both}
-.hero .say{grid-area:1/1/2/3;position:relative;z-index:1;padding-block:7vh}
-h1{font-size:clamp(2.4rem,5vw,4.4rem);line-height:.95;letter-spacing:-.03em}
-h1 span{display:block;white-space:nowrap;animation:open 1.5s cubic-bezier(.2,.8,.2,1) both}
+.hero .face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 24%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%);mask-image:linear-gradient(90deg,transparent,#000 14%);animation:zoom 9s ease-out both}
+.hero .say{grid-area:1/1/2/3;position:relative;z-index:1;padding-block:32px}
+h1{font-size:clamp(2.4rem,4.3vw,3.9rem);line-height:.95;letter-spacing:-.03em}
+h1 span{display:inline-block;white-space:nowrap;animation:open 1.5s cubic-bezier(.2,.8,.2,1) both}
 h1 span+span{animation-delay:.14s}
-.hero p{font-size:clamp(1.1rem,1.4vw,1.25rem);line-height:1.45;max-width:36ch;margin-top:20px}
+.hero p{font-size:clamp(1.1rem,1.4vw,1.25rem);line-height:1.45;margin-top:16px}
 @keyframes open{from{font-stretch:62%;letter-spacing:-.02em}to{font-stretch:125%}}
 @keyframes zoom{from{transform:scale(1.09)}to{transform:none}}
 .btn{display:inline-block;background:var(--f,#f3e9dc);color:var(--c,#0b0706);font-weight:700;font-size:16px;text-decoration:none;padding:11px 20px;border-radius:999px;transition:transform .25s,background .25s}
 .btn:hover{transform:translateY(-3px)}
-.hero .btn{margin-top:28px;margin-right:8px}
+.hero p span{display:block}
+.hero .btn{margin-top:22px;margin-right:8px}
 .btn.alt{background:#a8461f;color:#fff}
 
 .index{padding-block:var(--v)}
-h2{font-size:clamp(1.6rem,2.6vw,2.3rem);line-height:1.1;margin-bottom:clamp(20px,2.4vw,32px)}
+h2{font-size:clamp(1.6rem,2.6vw,2.3rem);line-height:1.1;margin-bottom:clamp(16px,1.6vw,22px)}
 .index ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.index li a{display:flex;flex-direction:column;height:100%;background:var(--c);color:var(--f);border-radius:16px;padding:22px;text-decoration:none;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.index li a{display:flex;flex-direction:column;height:100%;background:var(--c);color:var(--f);border-radius:14px;padding:16px 18px;text-decoration:none;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .index li a:hover,.index li a:focus-visible{transform:translateY(-6px)}
-.index .lo{display:grid;place-items:center;height:clamp(110px,10vw,140px);margin-bottom:18px}
+.index .lo{display:grid;place-items:center;height:clamp(96px,8.4vw,116px);margin-bottom:12px}
 .index .lo{position:relative}.index .lo img{position:absolute;inset:0;margin:auto;width:86%;height:100%;object-fit:contain;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .index li a:hover .lo img{transform:scale(1.05)}
 .index .lo strong{font-size:clamp(2rem,3.4vw,3rem);font-weight:900;font-stretch:125%;letter-spacing:-.035em;line-height:1}
 .index li a>span:last-child{font-weight:700;line-height:1.3;margin-top:auto}
 
 .works{background:#f7f0e4;color:#1d1510;padding-block:var(--v)}
-.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(28px,4vw,56px);align-items:start;padding-block:clamp(36px,4vw,56px)}
+.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(24px,3vw,40px);align-items:start;padding-block:clamp(22px,2.4vw,34px)}
 .work:first-of-type{padding-top:0}.work:last-of-type{padding-bottom:0}
 .ph{display:block;overflow:hidden;cursor:zoom-in;border-radius:10px;aspect-ratio:3/2}
 .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
@@ -69,13 +70,13 @@ h2{font-size:clamp(1.6rem,2.6vw,2.3rem);line-height:1.1;margin-bottom:clamp(20px
 .work h3{font-size:clamp(1.5rem,2vw,1.85rem);font-weight:800;font-stretch:110%;line-height:1.12;letter-spacing:-.015em}
 .txt p{margin-bottom:12px}
 .txt .fun{font-weight:700;color:var(--k);margin:6px 0 14px}
-dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;margin:18px 0}
+dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;margin:14px 0}
 dt{font-size:14px;color:#5d5145}dd{font-weight:700;line-height:1.3}
-.hist{margin:18px 0;font-size:16px;line-height:1.4}
+.hist{margin:14px 0;font-size:16px;line-height:1.4}
 .hist li{display:grid;grid-template-columns:3.4em minmax(0,1fr);margin-bottom:8px}
 .hist b{color:var(--k)}
 .sg a{text-underline-offset:3px}
-.bts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.bts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .work .btn{background:var(--k);color:#fff}
 .work .lin{background:none;color:var(--k);box-shadow:inset 0 0 0 2px var(--k)}
 blockquote{margin-top:20px}
@@ -85,31 +86,34 @@ cite{display:block;font-style:normal;margin-top:4px;font-size:14.5px;color:#5d51
 
 .novos{background:#0b0706;padding-block:var(--v)}
 .pan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.pan article{background:var(--c);color:var(--f);padding:clamp(22px,2.6vw,36px);border-radius:16px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
-.pan .logo{height:110px;width:auto;max-width:100%;object-fit:contain;object-position:0 50%;margin-bottom:6px}
+.pan article{background:var(--c);color:var(--f);padding:clamp(20px,2vw,28px);border-radius:14px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.pan .logo{height:92px;width:auto;max-width:100%;object-fit:contain;object-position:0 50%;margin-bottom:6px}
 .pan p.k{font-weight:700}
 .vp{display:inline-block;margin-top:auto;background:var(--f);color:var(--c);font-weight:700;font-size:16px;text-decoration:none;padding:11px 20px;border-radius:999px;transition:transform .25s}.vp:hover{transform:translateY(-3px)}
 
 .plain{padding-block:var(--v)}
 .aw{background:#f3e9dc;color:#1d1510}
-.aw ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 6vw}
+.aw ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 4vw}
 .aw li strong{display:block;font-size:1.3rem;font-weight:800;line-height:1.25;margin-bottom:6px;color:#a8361a}
-.aw h2+ul+h3,.aw .im{margin-top:clamp(30px,3vw,44px)}
-.aw .im ul{margin-top:22px;gap:24px 6vw}
+.aw h2+ul+h3,.aw .im{margin-top:28px}
+.aw .im ul{margin-top:14px;gap:16px 4vw}
 .aw .im b{display:block;font-size:1.05rem;line-height:1.3}
-.out ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 5vw}
+.out ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 4vw}
 .out b{display:block;font-size:1.12rem;font-weight:800;line-height:1.2}
 
-.sobre{background:#a8461f;color:#fff6ea;display:grid;grid-template-columns:minmax(0,40fr) minmax(0,60fr);gap:0 clamp(28px,4vw,56px);align-items:end;padding-top:var(--v)}
-.sobre img{width:100%;max-width:640px}
-.sobre>div{padding-bottom:var(--v)}
-.sobre p{max-width:62ch;margin-bottom:16px}
+.sobre{background:#a8461f;color:#fff6ea;display:grid;grid-template-columns:minmax(0,34fr) minmax(0,66fr);gap:clamp(24px,3vw,40px);align-items:center;padding-block:var(--v)}
+.retrato{background:#e0a458;border-radius:14px;overflow:hidden;aspect-ratio:1/1;display:flex;align-items:flex-end}
+.retrato img{width:100%;height:auto;display:block}
+.sobre .mais{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:start}
+.sobre .mais h3{margin-top:0}
+.sobre .bio p:last-child{margin-bottom:0}
+.sobre p{max-width:none;margin-bottom:16px}
 .sobre h3{margin:30px 0 12px}
 .sobre li{margin-bottom:8px;max-width:62ch}
-.sobre .btn{--f:#fff6ea;--c:#7c2f11;margin-top:18px}
+.sobre .btn{--f:#fff6ea;--c:#7c2f11;margin-top:4px}
 
-footer{padding-block:var(--v);background:#000 url(img/barro.webp) right 0 bottom 0/auto 100% no-repeat}
-footer .ct{list-style:none;margin:0;padding:0;display:grid;gap:14px;justify-items:start}
+footer{padding-block:var(--v);background:#000}
+footer .ct{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:14px clamp(24px,4vw,56px)}
 footer .ct a{display:flex;align-items:center;gap:16px;text-decoration:none;font-weight:700;font-size:1.08rem;overflow-wrap:anywhere}
 footer .ct svg{flex:none;width:44px;height:44px;padding:11px;border-radius:50%;background:#f3e9dc;color:#0b0706;transition:transform .25s}
 footer .ct a:hover svg{transform:scale(1.08)}
@@ -125,12 +129,13 @@ header{gap:14px;font-size:14px}header nav{gap:14px}
 .hero{grid-template-columns:1fr;min-height:0}
 .hero .face{grid-area:1/1;aspect-ratio:1/1.05}
 .hero .face img{-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
-.hero .say{grid-area:2/1;padding-block:0 48px;margin-top:-14vw}
+.hero .say{grid-area:2/1;padding-block:0 28px;margin-top:-14vw}
 h1{font-size:2.5rem}
 .index ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.index li a{padding:14px;font-size:15px}.index .lo{height:120px;margin-bottom:12px}.index .lo img{width:100%}
 .work,.pan,.sobre{grid-template-columns:minmax(0,1fr)!important}
-.sobre{display:flex;flex-direction:column-reverse;align-items:stretch}.sobre>div{padding-bottom:12px}
-footer{background-image:none}
+.sobre .mais{grid-template-columns:minmax(0,1fr)}
+footer .ct{flex-direction:column}
+.hero p span{display:inline}.hero .btn{margin:16px 6px 0 0;padding:11px 16px;font-size:15px}.sobre .mais{gap:24px}
 .work{display:flex;flex-direction:column;gap:10px;align-items:stretch}.fotos{display:contents}.mini{margin-top:0}
 .txt{order:1;margin-top:10px}.work blockquote,.cred{order:2;margin-top:8px}
 }
@@ -146,8 +151,8 @@ footer{background-image:none}
 <section class="hero">
 <div class="face"><img src="img/hero.webp" width="1331" height="2000" alt="Retrato de Josinaldo Filho com o rosto coberto de barro rachado" fetchpriority="high"></div>
 <div class="say g">
-<h1><span>Josinaldo</span><span>Filho</span></h1>
-<p>Ator, dramaturgo, diretor, compositor e cantor. Do Sertão da Paraíba para os palcos de São Paulo.</p>
+<h1><span>Josinaldo</span> <span>Filho</span></h1>
+<p><span>Ator, dramaturgo, diretor, compositor e cantor.</span> <span>Do Sertão da Paraíba para os palcos de São Paulo.</span></p>
 <a class="btn" href="#trabalhos">Ver os espetáculos</a><a class="btn alt" href="https://wa.me/5511963328296?text=Ol%C3%A1%2C%20Josinaldo!%20Vi%20seu%20portf%C3%B3lio%20art%C3%ADstico%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener">Falar no WhatsApp</a>
 </div>
 </section>
@@ -349,11 +354,14 @@ footer{background-image:none}
 </ul>
 </section>
 <section class="sobre g" id="sobre">
-<img src="img/retrato.webp" width="1295" height="1291" alt="Josinaldo Filho sorri, de camisa branca" loading="lazy">
-<div>
+<div class="retrato"><img src="img/retrato.webp" width="1295" height="1291" alt="Josinaldo Filho sorri, de camisa branca" loading="lazy"></div>
+<div class="bio">
 <h2>Quem é Josinaldo</h2>
 <p>Nascido em Teixeira, no Sertão da Paraíba, e radicado em São Paulo, Josinaldo Filho escreveu e apresentou mais de 10 espetáculos na cidade. Pesquisa e cria teatro musical autoral em diálogo com a cultura popular brasileira e com temas sociais, reunindo música, teatro, dança e instrumentos brasileiros.</p>
 <p>À frente do Coletivo Balaio de Gente, montou Baião de Dois e Canto ou Não Conto?. Abre ensaios, conversa com o público depois das sessões e trabalha com ingressos gratuitos ou populares. DRT 0053608/SP.</p>
+</div>
+<div class="mais">
+<div>
 <h3>Formação</h3>
 <ul>
 <li>Pós-graduação em Comunicação, Diversidade e Inclusão, PUC Minas</li>
@@ -362,9 +370,12 @@ footer{background-image:none}
 <li>MT Escola de Teatro</li>
 <li>Teoria Musical com Rafa Miranda, do Núcleo Experimental</li>
 </ul>
+</div>
+<div>
 <h3>Ensino</h3>
 <p>Professor de Produção Cultural no Pronatec, pela Fundação das Artes de São Caetano do Sul, de 2023 a 2025. Já formou mais de 500 pessoas em 10 turmas, e sua oficina de projetos culturais foi selecionada em 1º lugar em edital de São Bernardo do Campo, em 2026.</p>
 <a class="btn" href="https://docs.google.com/presentation/d/1YdL8nvimx2xgp4pJCKewXEfmyhT53x34/edit?usp=sharing" target="_blank" rel="noopener">Ver o portfólio pedagógico</a>
+</div>
 </div>
 </section>
 </main>
