@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#04388f">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../pagina.css?v=fbc70cae">
+<link rel="stylesheet" href="../pagina.css?v=1b845622">
 </head>
 <body class="full foto gato" style="--c:#04388f;--f:#f3f6ff;--h:#ffb31a;--a:#ffb31a;--at:#06245c;--b:#ffb31a;--bt:#06245c;--x:#f1f5ff;--xf:#0c1f4a;--xh:#04388f;--ft:#03245f;--fa:#ffb31a">
 <header><a href="../">Josinaldo Filho</a><nav aria-label="Seções"><a href="../#trabalhos">Espetáculos</a><a href="#trajetoria">Trajetória</a><a href="#tecnica">Técnica</a><a href="#divulgar">Release</a><a class="pill" href="#contato">Contato</a></nav></header>
@@ -22,7 +22,7 @@
 </div>
 <div class="facts"><dl><div><dt>Duração</dt><dd>60 minutos</dd></div><div><dt>Classificação</dt><dd>Livre</dd></div><div><dt>Em cena</dt><dd>6 artistas</dd></div><div><dt>Gênero</dt><dd>Musical infantil</dd></div></dl></div>
 <section class="intro"><div><h2>Uma fábula com o pé no sertão</h2><p>O Gato precisa arranjar uma pretendente para seu mestre, Manoel. A escolhida é Maria, filha única do Coronel mais temido e respeitado de toda a região, e o desafio fica ainda maior.</p><p>A adaptação traz referências brasileiras no texto e nas canções e convida crianças e adultos para uma viagem divertida. Combina com férias escolares, Semana da Criança, teatros, escolas e centros culturais.</p></div>
-<video controls playsinline preload="none" poster="../video/o-gato-de-botas.jpg" width="1920" height="1080" aria-label="Teaser de O Gato de Botas"><source src="../video/o-gato-de-botas.mp4" type="video/mp4"></video></section>
+<div class="tv"><video controls playsinline preload="none" poster="../video/o-gato-de-botas.jpg" width="1920" height="1080" aria-label="Teaser de O Gato de Botas"><source src="../video/o-gato-de-botas.mp4" type="video/mp4"></video><button type="button" hidden aria-label="Assistir ao teaser"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span></button></div></section>
 <div class="gal g5">
 <a href="../img/gato-lua.webp" target="_blank"><img src="../img/gato-lua.webp" width="1500" height="993" alt="Manoel e o Gato sentados de costas um para o outro" loading=lazy></a>
 <a href="../img/p/gato-acordo.webp" target="_blank"><img src="../img/p/gato-acordo.webp" width="2048" height="1357" alt="Manoel e o Gato apertam as mãos" loading=lazy></a>
@@ -47,5 +47,14 @@
 <li><a href="https://www.instagram.com/josinaldofilh0/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg><span>@josinaldofilh0</span></a></li>
 </ul>
 <a class="all" href="../#trabalhos">Ver todos os espetáculos</a></footer>
+<script>
+document.querySelectorAll('.tv').forEach(function(d){
+  var v=d.querySelector('video'),b=d.querySelector('button');
+  v.controls=false;b.hidden=false;
+  function on(){b.hidden=true;v.controls=true}
+  b.addEventListener('click',function(){on();v.focus();var p=v.play();if(p)p.catch(function(){})});
+  v.addEventListener('play',on);
+});
+</script>
 </body>
 </html>

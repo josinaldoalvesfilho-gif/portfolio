@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#f4f4f2">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../pagina.css?v=fbc70cae">
+<link rel="stylesheet" href="../pagina.css?v=1b845622">
 </head>
 <body class="full foto samba" style="--c:#f4f4f2;--f:#1d1d1b;--h:#c90000;--a:#f0b800;--at:#1d1d1b;--b:#c90000;--bt:#fff;--x:#1d1d1b;--xf:#f4f4f2;--xh:#f0b800;--ft:#0f0f0e;--fa:#f0b800">
 <header><a href="../">Josinaldo Filho</a><nav aria-label="Seções"><a href="../#trabalhos">Espetáculos</a><a href="#trajetoria">Trajetória</a><a href="#tecnica">Técnica</a><a href="#divulgar">Release</a><a class="pill" href="#contato">Contato</a></nav></header>
@@ -22,7 +22,7 @@
 </div>
 <div class="facts"><dl><div><dt>Duração</dt><dd>90 minutos</dd></div><div><dt>Classificação</dt><dd>16 anos</dd></div><div><dt>Em cena</dt><dd>8 artistas</dd></div><div><dt>Música</dt><dd>Canções de Noel Rosa em domínio público</dd></div></dl></div>
 <section class="intro"><div><h2>Um clássico na boca do povo</h2><p>A montagem recria o cortiço de Aluísio Azevedo com uma linguagem próxima do povo e uma leitura mais jovem, sem perder a riqueza da obra. O samba costura as histórias de quem vive, ama e briga no mesmo quintal.</p><p>O espetáculo mantém a essência, os personagens e os acontecimentos do romance e serve de apoio a estudantes que precisam conhecê-lo. Combina com programação para o ensino médio, universidades, bibliotecas e teatros.</p></div>
-<video controls playsinline preload="none" poster="../video/vai-dar-samba.jpg" width="1920" height="1080" aria-label="Teaser de Vai dar Samba"><source src="../video/vai-dar-samba.mp4" type="video/mp4"></video></section>
+<div class="tv"><video controls playsinline preload="none" poster="../video/vai-dar-samba.jpg" width="1920" height="1080" aria-label="Teaser de Vai dar Samba"><source src="../video/vai-dar-samba.mp4" type="video/mp4"></video><button type="button" hidden aria-label="Assistir ao teaser"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span></button></div></section>
 <div class="gal g3">
 <a href="../img/samba-coro.webp" target="_blank"><img src="../img/samba-coro.webp" width="960" height="717" alt="Coro canta e ergue panelas e bacias diante da projeção de um morro" loading=lazy></a>
 <a href="../img/samba-louco.webp" target="_blank"><img src="../img/samba-louco.webp" width="1500" height="1053" alt="Josinaldo Filho, de paletó xadrez, contracena em Vai dar Samba" loading=lazy></a>
@@ -46,5 +46,14 @@
 <li><a href="https://www.instagram.com/josinaldofilh0/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg><span>@josinaldofilh0</span></a></li>
 </ul>
 <a class="all" href="../#trabalhos">Ver todos os espetáculos</a></footer>
+<script>
+document.querySelectorAll('.tv').forEach(function(d){
+  var v=d.querySelector('video'),b=d.querySelector('button');
+  v.controls=false;b.hidden=false;
+  function on(){b.hidden=true;v.controls=true}
+  b.addEventListener('click',function(){on();v.focus();var p=v.play();if(p)p.catch(function(){})});
+  v.addEventListener('play',on);
+});
+</script>
 </body>
 </html>
