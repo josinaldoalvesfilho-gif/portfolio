@@ -58,10 +58,12 @@ header nav{display:flex;align-items:center;gap:22px}header nav a:hover{color:#f0
 
 
 section{padding:clamp(32px,3.2vw,46px) var(--g)}
-.facts{background:var(--a);color:var(--at);padding:clamp(22px,2.2vw,32px) var(--g)}
-.facts dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:22px 32px}
+.facts{background:var(--a);color:var(--at);padding:clamp(30px,3vw,48px) var(--g)}
+.facts dl{display:flex;justify-content:space-between;gap:24px clamp(24px,2.6vw,44px)}
+.facts dt{font-size:clamp(15.5px,1.2vw,17px)}
+.facts dd{font-size:clamp(1.2rem,1.55vw,1.45rem);line-height:1.3;margin-top:4px;text-wrap:balance}
 dt{font-size:15px}dd{font:600 1.15rem/1.3 var(--t)}
-.teixeira dd{font-weight:800;font-size:1.02rem}
+.teixeira dd{font-weight:800;font-size:1.02rem}.teixeira .facts dd{font-size:clamp(1.05rem,1.3vw,1.25rem)}
 .two h2{margin-bottom:14px}.two>div:last-child{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px clamp(24px,3vw,40px)}
 .rep>div{margin-bottom:16px}
 .traj ol{display:grid;gap:10px;align-content:start}
@@ -126,7 +128,7 @@ header{gap:14px;font-size:14px}header nav{gap:14px}header nav a:not(:first-child
 .teixeira .hero{min-height:0}.cid{position:static;width:94vw;height:auto}.foto .say{padding-top:320px}.foto .say h1 img{max-width:52vw}
 .estranho .hero{padding-top:210px;min-height:0}.estranho .cage{height:200px;right:50%;margin-right:-45px}.estranho .pat{display:none}
 .two>div:last-child,.two.traj>div{grid-template-columns:minmax(0,1fr)}.two.traj>div:has(ol):not(:has(blockquote)) dl{grid-column:auto}.songs{columns:2}footer{padding-block:22px}.ct{flex-direction:column}.ct a,.all{padding:4px 0}
-.facts dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+.facts dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.gal a,.g5 a:nth-child(-n+2){grid-column:span 1}.gal a:first-child,.g2 a{grid-column:1/-1}
 .dl{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
 .k3 .dl a:first-child,.k1 .dl a{grid-column:1/-1}
