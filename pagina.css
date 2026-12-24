@@ -12,6 +12,7 @@ h2{font:600 clamp(1.6rem,2.5vw,2.2rem)/1.15 var(--t);text-transform:uppercase;le
 .samba h2,.samba dd{font-weight:400}.samba h2{text-transform:none;letter-spacing:.01em}.samba dd{font-size:1.02rem;line-height:1.4}.samba .facts dd{font-size:clamp(1.05rem,1.3vw,1.25rem)}
 .janela .lg,.samba .lg{background:#fff6df}
 .faixa{height:clamp(56px,6vw,88px);background:0 0/auto 100% repeat-x}
+.samba .faixa{height:clamp(84px,9vw,132px)}
 .teixeira h2{font-weight:800;text-transform:none;letter-spacing:-.02em}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
 header{position:sticky;top:0;z-index:5;background:#0b0706;color:#f3e9dc;display:flex;gap:22px;align-items:center;min-height:64px;font-size:15px;padding-inline:var(--g)}
