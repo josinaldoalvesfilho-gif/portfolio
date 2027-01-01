@@ -50,7 +50,14 @@ header nav{display:flex;align-items:center;gap:22px}header nav a:hover{color:#f0
 .teixeira .hero,.estranho .hero{align-items:flex-start;text-align:left}
 .teixeira .say,.estranho .say{align-items:flex-start;width:min(100%,calc(var(--g) + 560px));padding-right:0;align-self:flex-start}
 .teixeira h1 img,.estranho h1 img{margin-inline:0!important}.estranho h1 img{transform:translateX(-7.8%)}
-.cid{position:absolute;right:calc(var(--g) - 20px);bottom:0;width:min(52vw,770px);height:96%;object-fit:contain;object-position:100% 100%;animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+.teixeira .hero{--cs:clamp(150px,14vw,250px);background:#0a2fa3;color:#fff8ea;min-height:clamp(480px,min(44vw,100svh - 64px),800px)}
+.teixeira .hero .say{padding-bottom:calc(var(--cs) + 24px)}
+.viola{position:absolute;right:calc(var(--g) - 50px);bottom:calc(var(--cs)*.22);height:calc(97% - var(--cs)*.22);width:auto;max-width:none;animation:rise 1.1s cubic-bezier(.2,.8,.2,1) both}
+.casas{position:absolute;inset:auto 0 0;height:var(--cs);background:url(img/teixeira/casas.svg) 100% 100%/auto 100% repeat-x}
+.teixeira .say .slo{font:800 clamp(1.5rem,2.3vw,2.2rem)/1.15 var(--t);letter-spacing:-.02em;margin:clamp(14px,1.5vw,22px) 0 0;max-width:none}.teixeira .say .slo+p{margin-top:12px}
+.teixeira .btn{background:#fba914;color:#0b0f14}
+.icones{height:clamp(64px,6.6vw,126px);background:url(img/teixeira/icones.svg) 50% 0/auto 100% repeat-x}
+.teixeira .lg{background:#fff;border:1px solid #e4dbc8}
 .colibris .hero{background:url(img/p/colibris-fundo.webp) center/cover}
 .medeia .hero{background:url(img/p/medeia-fundo.webp) center/cover}
 .estranho .cage{position:absolute;right:calc(var(--g) + 220px);top:0;height:92%;width:auto;transform-origin:50% 0;animation:sway 2.8s ease-in-out infinite alternate}
@@ -148,7 +155,7 @@ header{gap:14px;font-size:14px}header nav{gap:14px}header nav a:not(:first-child
 .art .say h1 img{max-width:100%}
 .teixeira .hero,.estranho .hero{align-items:center;text-align:center}.teixeira .say,.estranho .say{align-items:center;padding-right:18px;width:100%;align-self:center}
 .teixeira h1 img,.estranho h1 img{margin-inline:auto!important}.estranho h1 img{transform:translateX(4.8%)}
-.teixeira .hero{min-height:0}.cid{position:static;width:94vw;height:auto}.foto .say{padding-top:320px}.foto .say h1 img{max-width:52vw}
+.teixeira .hero{min-height:0;--cs:132px}.teixeira .hero .say{padding-bottom:0}.viola{position:static;height:auto;width:min(104vw,480px);margin:-6px 0 38px}.foto .say{padding-top:320px}.foto .say h1 img{max-width:52vw}
 .estranho .hero{padding-top:210px;min-height:0}.estranho .cage{height:200px;right:50%;margin-right:-45px}.estranho .pat{display:none}
 .intro{grid-template-columns:minmax(0,1fr);gap:22px}.intro.so div{grid-template-columns:minmax(0,1fr)}.tv{order:-1}.tv button span{width:50px;height:50px}.tv svg{width:22px;height:22px;margin-left:3px}.two>div:last-child,.two.traj>div{grid-template-columns:minmax(0,1fr)}.two.traj>div:has(ol):not(:has(blockquote)) dl{grid-column:auto}.songs{columns:2}footer{padding-block:22px}.ct{flex-direction:column}.ct a,.all{padding:4px 0}
 .facts dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
